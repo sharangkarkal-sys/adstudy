@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Finance ad radar</title>
+<meta name="claude:search" content="A wall of live finance ads from Indian and global brands, shown as colourful posters and ranked by how likely each one is to be working. Search and filter ads, step through them in a side panel, compare brands, browse award-winning campaigns and save favourites. Also known as an ad library tracker, swipe file or ad inspiration gallery.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10130f);--ink:light-dark(#141711,#f2f4ec);--soft:light-dark(#f3f4ee,#1b1f19);--mute:light-dark(#585d51,#adb3a4);--line:light-dark(#dcdfd3,#343a30);--deep:light-dark(#0f3d2e,#0b2b21);--go:light-dark(#0a6b43,#7fe0ae);--dk:#15180f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2{letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.02;font-weight:800;max-width:15ch}h2{font-size:clamp(25px,3vw,34px);line-height:1.1;font-weight:800}h3{font-size:18px;line-height:1.3}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.in{max-width:1240px;margin-inline:auto}
+header,.view>*,.band{padding-inline:max(16px,4vw)}
+.view>*{padding-block:clamp(28px,4vw,56px)}
+.sub{color:var(--mute);max-width:62ch;margin-top:8px}.small{font-size:14px;color:var(--mute)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
+.btn{min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--ink)}.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn:disabled{opacity:.4;cursor:default}
+.seg{display:inline-flex;background:var(--soft);border-radius:99px;padding:3px}.seg button{border:0;background:none;border-radius:99px;min-height:40px;padding:4px 16px;font-size:14px;font-weight:600}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+header{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:22px;min-height:64px}header b{font-size:18px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}header .small{margin-left:auto;white-space:nowrap}
+nav{display:flex;gap:2px}nav a{text-decoration:none;font-size:15px;font-weight:600;padding:10px 13px;border-radius:99px;color:var(--mute);white-space:nowrap}nav a:hover{color:var(--ink)}nav a[aria-current]{background:var(--soft);color:var(--ink)}nav svg{display:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(max-width:820px){body{padding-bottom:78px}header{position:static}nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:6px 6px max(6px,env(safe-area-inset-bottom,0px));justify-content:space-around}nav a{display:grid;justify-items:center;gap:2px;font-size:13px;padding:7px 10px;border-radius:14px}nav svg.i{display:block}}
+
+/* posters */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,236px),1fr));gap:14px}
+.ad{position:relative;border-radius:18px;background:var(--c);color:var(--dk);display:flex;min-height:290px;transition:transform .15s}
+.ad:hover{transform:translateY(-3px)}
+.open{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;width:100%;padding:18px;border-radius:18px}
+.open:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.who{font-weight:800;font-size:17px;padding-right:38px;line-height:1.25}.fmt{font-size:14px}
+.line{font-size:25px;font-weight:800;line-height:1.1;letter-spacing:-.025em;margin:auto 0;padding:18px 0;overflow-wrap:anywhere}
+.sig{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}.sig i{display:flex;gap:3px}.sig i u{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--dk)}.sig i u.on{background:var(--dk)}
+.foot{font-size:14px;margin-top:2px}
+.save{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:inherit;display:grid;place-items:center;border-radius:50%}.save:hover{background:#0001}.save[aria-pressed=true] svg{fill:currentColor}
+.new{position:absolute;right:16px;bottom:16px;background:var(--dk);color:#fff;border-radius:99px;font-size:13px;font-weight:700;padding:2px 10px}
+.gone{opacity:.6}
+.rows{display:grid;border-top:1px solid var(--line)}
+.rows .ad{all:unset;position:relative;display:block;border-bottom:1px solid var(--line)}.rows .ad:hover{background:var(--soft)}
+.rows .open{display:grid;grid-template-columns:14px 150px minmax(0,1fr) 150px 150px;gap:16px;align-items:center;padding:12px 56px 12px 8px;min-height:60px;border-radius:0}
+.rows .open::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
+.rows .line{font-size:16px;font-weight:600;line-height:1.3;letter-spacing:0;padding:0;margin:0}.rows .who{font-size:16px;padding:0}.rows .fmt,.rows .new{display:none}.rows .sig u{border-color:currentColor}.rows .sig u.on{background:currentColor}
+@media(max-width:760px){.rows .open{grid-template-columns:14px minmax(0,1fr);gap:2px 12px}.rows .open>*{grid-column:2}.rows .open::before{grid-row:1;grid-column:1}.rows .who{grid-row:1}}
+
+/* home */
+.hero{background:var(--deep);color:#fff;padding-bottom:26px!important}.hero .sub,.hero .small{color:#d3e6da}
+.hero .lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 60px;align-items:end}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px}.nums b{display:block;font-size:clamp(34px,4vw,50px);line-height:1;font-weight:800;letter-spacing:-.03em}.nums span{font-size:14px;color:#d3e6da}
+.wall{display:grid;grid-auto-flow:column;grid-auto-columns:min(74vw,262px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px calc(-1*max(16px,4vw)) 0;padding:6px max(16px,4vw) 18px;scroll-padding-inline:max(16px,4vw);scrollbar-width:thin;scrollbar-color:#ffffff66 transparent}.wall>*{scroll-snap-align:start}
+@media(min-width:1348px){.wall{margin-inline:calc(620px - 50vw);padding-inline:calc(50vw - 620px);scroll-padding-inline:calc(50vw - 620px)}}
+.hero .open:focus-visible,.hero :focus-visible{outline-color:#fff}.hero .btn{background:none;border-color:#ffffff80}.hero .btn:hover{background:#fff;color:var(--dk)}
+@media(max-width:760px){.hero .lead{grid-template-columns:1fr}}
+.bars{display:grid;gap:6px;margin-top:22px}
+.bars button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 52px;gap:14px;align-items:center;min-height:46px;font-weight:600}.bars button:hover span:first-child{text-decoration:underline}.bars button:focus-visible{outline:3px solid var(--go)}
+.bar{height:34px;border-radius:8px;min-width:6px;background:var(--c)}.bars b{font-size:20px;text-align:right}
+@media(max-width:520px){.bars button{grid-template-columns:minmax(0,118px) minmax(0,1fr) 46px;gap:10px;font-size:15px}}
+.soft{background:var(--soft)}
+.learn{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:28px 40px}.learn p{margin-top:5px;color:var(--mute)}
+
+/* ads */
+.find{display:grid;grid-template-columns:232px minmax(0,1fr);gap:36px;align-items:start}
+.side{position:sticky;top:84px;display:grid;gap:18px;max-height:calc(100dvh - 100px);overflow:auto;padding:4px}
+.side summary{display:none}.side .fs{display:grid;gap:16px}
+.side label{font-size:14px;font-weight:600;display:grid;gap:5px}
+select,input[type=search]{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 13px;width:100%;font-size:16px;font-weight:500}
+.msg{display:grid;gap:2px}.msg button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:40px;padding:4px 10px;border-radius:10px;font-size:15px;font-weight:500}.msg button:hover{background:var(--soft)}.msg button:focus-visible{outline:3px solid var(--go)}.msg [aria-pressed=true]{background:var(--soft);font-weight:700}.msg i{width:16px;height:16px;border-radius:5px;background:var(--c)}.msg span{margin-left:auto;color:var(--mute);font-size:14px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:12px -4px 0;scrollbar-width:none}.quick button{flex:none;min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--bg);padding:6px 16px;font-size:15px;font-weight:600}.quick [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.res{margin:14px 0 16px;align-items:center}
+@media(max-width:900px){.find{grid-template-columns:1fr;gap:4px}.side{position:static;max-height:none;order:0}.side summary{display:flex;align-items:center;min-height:46px;font-weight:700;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:8px 14px;list-style:none}.side .fs{padding-top:14px;grid-template-columns:1fr 1fr}.side .msg{grid-column:1/-1;grid-template-columns:1fr 1fr}}
+
+/* brands, ideas */
+.blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:24px}
+.blist button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:18px;background:var(--soft);padding:18px;display:grid;gap:10px;align-content:start}.blist button:hover{box-shadow:inset 0 0 0 2px var(--ink)}.blist button:focus-visible{outline:3px solid var(--go)}
+.blist strong{font-size:21px;font-weight:800;letter-spacing:-.02em}.stack{display:flex;height:16px;border-radius:6px;overflow:hidden;gap:2px}.stack i{background:var(--c);flex:var(--n)}.blist .q{font-weight:600}
+.camp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:24px}
+.camp article{border-radius:18px;background:var(--soft);padding:20px;display:grid;gap:10px;align-content:start}.camp .t{font-size:26px;font-weight:800;line-height:1.08;letter-spacing:-.025em}.camp a{font-weight:600;justify-self:start;padding-block:10px}
+.camp .steal{border-top:1px solid var(--line);padding-top:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 60px}.check{display:grid;gap:12px;margin-top:16px;padding-left:20px}
+.tests article{border-radius:18px;background:var(--c);color:var(--dk);padding:20px;min-height:270px;display:grid;gap:14px;align-content:space-between}.tests .t{font-size:25px;font-weight:800;line-height:1.1;letter-spacing:-.025em}
+
+/* panel */
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(520px,100vw);max-width:none;height:100dvh;max-height:none;margin:0 0 0 auto;overflow:auto}dialog::backdrop{background:#0009}
+.ph{background:var(--c);color:var(--dk);padding:16px 22px 26px;display:grid;gap:22px}.ph .row{display:flex;gap:8px;align-items:center}.ph button{width:44px;height:44px;border:0;border-radius:50%;background:#ffffff80;display:grid;place-items:center}.ph button:hover{background:#fff}.ph button:disabled{opacity:.35}.ph .row span{margin-right:auto;font-size:14px;font-weight:600}.ph .line{font-size:clamp(29px,6vw,38px);padding:0;margin:0;line-height:1.05}
+.ph :focus-visible{outline-color:var(--dk)}
+.pb{padding:22px;display:grid;gap:22px}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.facts b{display:block;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.03em}.facts span{font-size:14px;color:var(--mute)}
+.act{display:flex;flex-wrap:wrap;gap:10px}.make{background:var(--soft);border-radius:18px;padding:18px;display:grid;gap:14px}#out{white-space:pre-wrap;overflow-wrap:anywhere}#out:empty{display:none}#d-copy{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><b>Finance ad radar</b>
+<nav aria-label="Main">
+<a href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</a>
+<a href="#ads"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Ads</a>
+<a href="#brands"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Brands</a>
+<a href="#ideas"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 11v1h7v-1A6 6 0 0 0 12 3z"/></svg>Ideas</a>
+</nav><span class="small" id="scanned">Loading ads</span></div></header>
+<main>
+<p id="fail" class="band" role="alert" hidden>The ads did not load. Refresh the page to try again.</p>
+
+<section class="view" id="v-home">
+<div class="hero"><div class="in">
+<div class="lead"><div><h1 id="finding">Finding what works</h1><p class="sub" id="finding2"></p></div><div class="nums" id="nums"></div></div>
+<div class="wall" id="wall" tabindex="0" aria-label="Strongest ads right now"></div>
+<div class="top"><p class="small">Posters show each ad's message, not its picture. Tap one to see why it may work.</p><span class="act"><button class="btn" id="prev" aria-label="Previous ads">Back</button><button class="btn" id="next" aria-label="More strong ads">Next</button><a class="btn" href="#ads">See all ads</a></span></div>
+</div></div>
+<div><div class="in"><div class="top"><h2>What brands promise most</h2><span class="seg" id="mk" role="group" aria-label="Market"><button data-m="India" aria-pressed="true">India</button><button data-m="Global" aria-pressed="false">Global</button></span></div>
+<p class="sub">Share of different ad ideas. Tap a bar to see its ads.</p><div class="bars" id="bars"></div></div></div>
+<div id="chg"><div class="in"><h2>New since last scan</h2><div id="changed"></div></div></div>
+<div class="soft"><div class="in"><h2>Six lessons you can use</h2><ol class="learn">
+<li><h3>Keep the script, change the face</h3><p>slice repeats two scripts across many videos with different people.</p></li>
+<li><h3>Start with a tiny number</h3><p>₹19 at Snapmint. ₹10 a day at PhonePe. Small numbers feel easy to try.</p></li>
+<li><h3>One benefit, many daily moments</h3><p>Navi makes separate cashback ads for bills, food, cabs and friends.</p></li>
+<li><h3>Sound like you found a secret</h3><p>A Flex by Google Pay creator opens with "I didn't know this existed".</p></li>
+<li><h3>Give one ad one job</h3><p>Chime only says sign-up takes 2 minutes. Coinbase makes one ad for each coin.</p></li>
+<li><h3>Do not lead with "lifetime free"</h3><p>slice, Uni Cards, Jupiter and PhonePe all say it. Use it to close, not to open.</p></li>
+</ol><p class="small" style="margin-top:24px">Based on the 28 December 2026 scan.</p></div></div>
+</section>
+
+<section class="view" id="v-ads" hidden><div><div class="in find">
+<details class="side" id="side" open><summary>Filters and sorting</summary><div class="fs">
+<div class="msg" id="msg" role="group" aria-label="Message"></div>
+<label for="f-sort">Sort by<select id="f-sort"><option value="score">Best signal</option><option value="days">Running longest</option><option value="live">Most live versions</option><option value="new">Newest</option></select></label>
+<label for="f-market">Market<select id="f-market"><option value="">All markets</option><option>India</option><option>Global</option></select></label>
+<label for="f-brand">Brand<select id="f-brand"><option value="">All brands</option></select></label>
+<label for="f-format">Format<select id="f-format"><option value="">All formats</option><option value="video">Video</option><option value="creator">Creator video</option><option value="image">Image</option></select></label>
+</div></details>
+<div><input id="q" type="search" placeholder="Search ads, brands or words like EMI" aria-label="Search ads">
+<div class="quick" id="quick" role="group" aria-label="Quick lists"></div>
+<div class="top res"><p id="count" aria-live="polite" style="font-weight:700"></p><span class="act"><button class="btn" id="clear">Clear filters</button><span class="seg" id="vw" role="group" aria-label="View"><button data-w="grid">Posters</button><button data-w="rows">List</button></span></span></div>
+<div class="grid" id="grid"></div>
+<p style="text-align:center;margin-top:24px"><button class="btn" id="more">Show more ads</button></p></div>
+</div></div></section>
+
+<section class="view" id="v-brands" hidden><div><div class="in"><h2>What each brand is betting on</h2><p class="sub">Each strip shows the mix of messages across a brand's ads. Tap a brand to see them.</p><div class="blist" id="blist"></div>
+<p class="small" style="margin-top:24px">Only the first page of results is read for each search, so these are samples and not each brand's full set of ads.</p></div></div></section>
+
+<section class="view" id="v-ideas" hidden><div><div class="in"><h2>Creative campaigns worth learning from</h2><p class="sub">Award winners and talked-about finance work from around the world.</p><div class="camp" id="camp"></div></div></div></section>
+
+
+<div class="view" id="how"><div style="border-top:1px solid var(--line)"><div class="in two">
+<div><h2>How the signal works</h2><p class="sub">Meta does not show spend, clicks or installs. So each ad idea gets a score out of 100: up to 60 for days running and up to 40 for live versions. Full marks need 180 days and 10 live versions.</p></div>
+<div><ul class="check" style="margin:0"><li><b>Likely winner:</b> 50 or more</li><li><b>Promising:</b> 25 to 49</li><li><b>Too early to tell:</b> under 25. New ads start here, even good ones.</li></ul>
+<p class="small" style="margin-top:14px">Treat this as a clue: some ads run long only because they are cheap. Videos were not watched. Only Meta ads are covered, and not every finance brand is included. Not made or endorsed by Meta or the brands shown.</p></div></div></div></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="d-line">
+<div class="ph" id="d-hero"><div class="row"><span id="d-pos"></span>
+<button id="d-prev" aria-label="Previous ad"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="d-next" aria-label="Next ad"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button id="d-close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div><div class="who" id="d-who"></div><div class="fmt" id="d-hook"></div></div><div class="line" id="d-line"></div></div>
+<div class="pb">
+<div class="facts"><div><b id="d-days"></b><span>days running</span></div><div><b id="d-live"></b><span>live versions</span></div><div><b id="d-score"></b><span id="d-level"></span></div></div>
+<div class="act"><a class="btn main" id="d-link" target="_blank" rel="noopener">See the real ad</a><button class="btn" id="d-save">Save</button></div>
+<div><h3>Why it may work</h3><p id="d-why"></p></div>
+<div><h3>Text in the ad</h3><p id="d-copy" class="small"></p></div>
+<p class="small" id="d-trail"></p>
+</div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const H={
+cashback:{n:'Money back',c:'#a8ecc0',why:'People already make the payment. The ad only promises to give some of it back, so it feels like free money.'},
+emi:{n:'Pay later, EMI',c:'#bcc8ff',why:'It turns a big price into a small first step. The buyer thinks about today\'s amount, not the full cost.'},
+free:{n:'Free, no fees',c:'#ffdf6b',why:'It removes the first doubt: "What will this cost me?"'},
+credit:{n:'Credit you can get',c:'#ffb59a',why:'A clear limit helps people picture what they could do with it.'},
+reward:{n:'Rewards and prizes',c:'#ffbfdb',why:'A prize or voucher gives people a reason to act today.'},
+grow:{n:'Grow your money',c:'#93dcd6',why:'It sells a better future and uses size or returns to build trust.'},
+easy:{n:'Easy and fast',c:'#bbe1ff',why:'It answers a quiet fear: "Will this be a headache?"'},
+brand:{n:'Brand or feature',c:'#dcd8c8',why:'It shows one feature or a feeling, and hopes people remember the name.'}};
+const L={likely:'Likely winner',promising:'Promising',early:'Too early to tell'},F={video:'Video',creator:'Creator video',image:'Image'};
+const Q=[['','All ads'],['new','New this scan'],['likely','Likely winners'],['promising','Promising'],['saved','Saved']];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const Z={q:'',hook:'',market:'',brand:'',format:'',level:'',sort:'score'};
+let ads=[],meta={},camps=[],saved=new Set(get('radar-saved',[])),f={...Z,...get('radar-filter',{})},view=get('radar-view','grid'),shown=24,cur=null,list=[],home='India';
+let own=()=>false;
+const mk=a=>a.region==='India'?'India':'Global',hk=a=>H[a.hook]||H.brand,live=()=>ads.filter(a=>a.state!=='unseen'&&!own(a));
+const day=(s,y)=>new Date(s+'T12:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',...(y?{year:'numeric'}:{})});
+const dots=a=>{const n={likely:3,promising:2}[a.level]||1;return `<i aria-hidden="true">${[1,2,3].map(x=>`<u${x<=n?' class="on"':''}></u>`).join('')}</i>`};
+const card=a=>`<article class="ad${a.state==='unseen'?' gone':''}" style="--c:${hk(a).c}"><button class="open" data-k="${E(a.key)}"><span class="who">${E(a.brand)}</span><span class="fmt">${E(hk(a).n)} · ${E(F[a.format])}</span><span class="line">${E(a.line)}</span><span class="sig">${dots(a)}${a.state==='unseen'?'Not seen last scan':E(L[a.level])}</span><span class="foot">${E(a.days)} days · ${E(a.live)} live</span></button>${a.state==='new'?'<span class="new">New</span>':''}<button class="save" data-s="${E(a.key)}" aria-pressed="${saved.has(a.key)}" aria-label="Save ${E(a.brand)} ad"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></article>`;
+const mix=m=>{const c=live().filter(a=>mk(a)===m),g={};c.forEach(a=>g[a.hook]=(g[a.hook]||0)+1);return Object.entries(g).sort((x,y)=>y[1]-x[1]).map(([h,n])=>({h,n,p:Math.round(100*n/c.length)}))};
+function drawHome(){
+ const l=live(),i=mix('India'),g=mix('Global');
+ $('finding').textContent=i[0].h==='cashback'?'Money back is the hook to beat in India':`${H[i[0].h].n} leads in India right now`;
+ $('finding2').textContent=`${i[0].p}% of Indian ad ideas lead with it. Globally, "${H[g[0].h].n}" is first with ${g[0].p}%.`;
+ $('nums').innerHTML=[[l.length,'live ad ideas'],[new Set(l.map(a=>a.brand)).size,'brands'],[l.filter(a=>a.level==='likely').length,'likely winners']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+ const seen={},top=[];for(const a of l.slice().sort((x,y)=>y.score-x.score)){if((seen[a.brand]=(seen[a.brand]||0)+1)<=2)top.push(a);if(top.length===12)break}
+ $('wall').innerHTML=top.map(card).join('');bars();
+ const p=meta.scans.at(-2)?.date,n=ads.filter(a=>a.state==='new'&&!own(a)),u=ads.filter(a=>a.state==='unseen'&&!own(a)&&a.last===p);
+ $('chg').hidden=!p;if(p)$('changed').innerHTML=`<p class="sub" style="margin-bottom:22px">${n.length} new ad ideas since ${E(day(p))}, and ${u.length} not seen this time. "Not seen" can mean an ad stopped, or only that it moved off the first page.</p><div class="grid">${n.sort((a,b)=>b.score-a.score).slice(0,4).map(card).join('')}</div>${n.length>4?`<p style="margin-top:18px"><button class="btn" id="allnew">See all ${n.length} new ads</button></p>`:''}`;
+}
+function bars(){const r=mix(home),m=r[0]?.p||1;$('bars').innerHTML=r.map(x=>`<button data-h="${E(x.h)}"><span>${H[x.h].n}</span><span class="bar" style="width:${100*x.p/m}%;--c:${H[x.h].c}"></span><b>${x.p}%</b></button>`).join('')}
+const lvl=a=>!f.level||(f.level==='new'?a.state==='new':f.level==='saved'?saved.has(a.key):a.level===f.level&&a.state!=='unseen');
+function drawAds(){
+ const q=f.q.toLowerCase().trim(),base=ads.filter(a=>lvl(a)&&(!f.market||mk(a)===f.market)&&(!f.brand||a.brand===f.brand)&&(!f.format||a.format===f.format)&&(!q||[a.brand,a.region,a.line,a.copy,hk(a).n,F[a.format]].join(' ').toLowerCase().includes(q)));
+ const r=list=base.filter(a=>!f.hook||a.hook===f.hook);
+ r.sort((a,b)=>(a.state==='unseen')-(b.state==='unseen')||(f.sort==='new'?b.start.localeCompare(a.start):b[f.sort]-a[f.sort])||b.score-a.score);
+ $('count').textContent=r.length?`${r.length} ad ${r.length===1?'idea':'ideas'}`:f.level==='saved'&&!saved.size?'Nothing saved yet. Tap the bookmark on any ad to keep it here, on this device.':'No ads match. Try clearing a filter.';
+ $('grid').className=view;$('grid').innerHTML=r.slice(0,shown).map(card).join('');$('more').hidden=r.length<=shown;
+ $('clear').hidden=!Object.keys(Z).some(k=>k!=='sort'&&f[k]);
+ $('msg').innerHTML=[['',{n:'All messages',c:'linear-gradient(135deg,#a8ecc0 33%,#ffdf6b 33% 66%,#ffbfdb 66%)'}],...Object.entries(H)].map(([k,h])=>`<button data-c="${k}" aria-pressed="${f.hook===k}"><i style="--c:${h.c}"></i>${h.n}<span>${k?base.filter(a=>a.hook===k).length:base.length}</span></button>`).join('');
+ $('quick').innerHTML=Q.map(([k,n])=>`<button data-q="${k}" aria-pressed="${f.level===k}">${n}${k==='saved'&&saved.size?` (${saved.size})`:''}</button>`).join('');
+ $('vw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===view));
+ for(const k of['market','brand','format','sort'])$('f-'+k).value=f[k];if($('q').value!==f.q)$('q').value=f.q;put('radar-filter',f)}
+function drawBrands(){const g={};ads.filter(a=>a.state!=='unseen').forEach(a=>(g[a.brand]??=[]).push(a));
+ $('blist').innerHTML=Object.entries(g).map(([b,c])=>{const h={};c.forEach(a=>h[a.hook]=(h[a.hook]||0)+a.live);return{b,c,best:c.slice().sort((x,y)=>y.score-x.score)[0],h:Object.entries(h).sort((x,y)=>y[1]-x[1]),old:Math.max(...c.map(a=>a.days))}}).sort((x,y)=>y.best.score-x.best.score).map(x=>`<button data-b="${E(x.b)}"><span class="top"><strong>${E(x.b)}</strong><span class="small">${E(x.c[0].region)}</span></span><span class="stack">${x.h.map(([k,n])=>`<i style="--c:${(H[k]||H.brand).c};--n:${+n}"></i>`).join('')}</span><span class="small">Main message: ${(H[x.h[0][0]]||H.brand).n} · ${x.c.length} ${x.c.length===1?'idea':'ideas'} · oldest ${E(x.old)} days</span><span class="q">${E(x.best.line)}</span></button>`).join('')}
+function drawCamps(){$('camp').innerHTML=camps.map(c=>`<article><span class="t">${E(c.device)}</span><h3>${E(c.brand)}: ${E(c.campaign)}</h3><span class="small">${E(c.country)}, ${E(c.year)}</span><p>${E(c.idea)}</p><p class="small">${E(c.proof)}</p>${c.lesson?`<p class="steal"><b>Borrow it:</b> ${E(c.lesson)}</p>`:''}${/^https:\/\//.test(c.url)?`<a href="${E(c.url)}" target="_blank" rel="noopener">Read about it</a>`:''}</article>`).join('')}
+const V=['home','ads','brands','ideas'].filter(x=>$('v-'+x));
+function route(){const h=location.hash.slice(1),v=V.includes(h)?h:'home';V.forEach(x=>$('v-'+x).hidden=x!==v);$('how').hidden=v==='ideas';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+const go=x=>{f={...Z,...x};shown=24;drawAds();location.hash='ads'};
+function openAd(k,from){const a=cur=ads.find(x=>x.key===k);if(!a)return;if(from)openAd.set=from;const s=openAd.set,n=s.indexOf(k),h=hk(a);$('d-hero').style.setProperty('--c',h.c);
+ $('d-pos').textContent=s.length>1?`${n+1} of ${s.length}`:'';$('d-prev').disabled=n<1;$('d-next').disabled=n>=s.length-1;
+ $('d-who').textContent=`${a.brand}, ${a.region}`;$('d-line').textContent=a.line;$('d-hook').textContent=`${h.n} · ${F[a.format]}${a.length?' '+a.length:''}`;
+ $('d-days').textContent=a.days;$('d-live').textContent=a.live;$('d-score').textContent=a.score;$('d-level').textContent='of 100, '+L[a.level].toLowerCase();
+ $('d-why').textContent=h.why;$('d-copy').textContent=a.copy;
+ const t=a.trail||[];$('d-trail').textContent=`First live ${day(a.start,1)}. `+(t.length>1?`Score went from ${t[0][1]} to ${t.at(-1)[1]} over ${t.length} scans.`:'Score history starts after the next scan.');
+ const id=(a.ids||[])[0];$('d-link').hidden=!/^\d+$/.test(id||'');if(id)$('d-link').href='https://www.facebook.com/ads/library/?id='+id;
+ $('d-save').textContent=saved.has(k)?'Saved. Tap to remove':'Save';if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+const step=d=>{const s=openAd.set,k=s[s.indexOf(cur.key)+d];if(k)openAd(k)};
+function toggle(k){saved.has(k)?saved.delete(k):saved.add(k);put('radar-saved',[...saved]);document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',saved.has(b.dataset.s)));if(f.level==='saved'||!$('v-ads').hidden)drawAds()}
+const refocus=(box,sel)=>$(box).querySelector(sel)?.focus({preventScroll:true});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.k)openAd(d.k,b.closest('#grid')?list.map(a=>a.key):[...b.closest('.grid,.wall').querySelectorAll('[data-k]')].map(x=>x.dataset.k));else if(d.s){const g=b.closest('#grid');toggle(d.s);if(g)[...g.querySelectorAll('[data-s]')].find(x=>x.dataset.s===d.s)?.focus({preventScroll:true})}
+ else if(d.h)go({hook:d.h,market:home});else if(d.b)go({brand:d.b});else if(b.id==='allnew')go({level:'new'});
+ else if('c'in d){f.hook=d.c;shown=24;drawAds();refocus('msg','[aria-pressed=true]')}
+ else if('q'in d){f.level=d.q;shown=24;const x=$('quick').scrollLeft;drawAds();$('quick').scrollLeft=x;refocus('quick','[aria-pressed=true]')}
+ else if(d.w){view=d.w;put('radar-view',view);drawAds()}
+ else if(d.m){home=d.m;$('mk').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));bars()}});
+$('q').addEventListener('input',e=>{f.q=e.target.value;shown=24;drawAds()});
+for(const k of['market','brand','format','sort'])$('f-'+k).addEventListener('change',e=>{f[k]=e.target.value;shown=24;drawAds()});
+$('clear').onclick=()=>{go({sort:f.sort});$('q').focus()};$('more').onclick=()=>{shown+=24;drawAds()};
+for(const [i,s] of [['next',1],['prev',-1]])$(i).onclick=()=>$('wall').scrollBy({left:s*$('wall').clientWidth*.8,behavior:'smooth'});
+$('d-close').onclick=()=>$('dlg').close();$('d-prev').onclick=()=>step(-1);$('d-next').onclick=()=>step(1);
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});$('dlg').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('d-save').onclick=()=>{toggle(cur.key);$('d-save').textContent=saved.has(cur.key)?'Saved. Tap to remove':'Save'};
+$('side').open=innerWidth>900;const wide=matchMedia('(min-width:901px)');wide.addEventListener('change',()=>$('side').open=wide.matches);
+addEventListener('hashchange',route);route();
+const load=async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error(p);return r.json()};
+Promise.all(['ads','meta','campaigns'].map(n=>load(`data/${n}.json`))).then(([a,m,c])=>{ads=a;meta=m;camps=c;
+ $('scanned').textContent='Last scan '+day(m.scans.at(-1).date);
+ $('f-brand').insertAdjacentHTML('beforeend',[...new Set(ads.map(x=>x.brand))].sort((x,y)=>x.localeCompare(y)).map(b=>`<option>${E(b)}</option>`).join(''));
+ if(f.brand&&!ads.some(a=>a.brand===f.brand))f.brand='';
+ drawHome();drawAds();drawBrands();drawCamps()}).catch(e=>{console.error(e);$('fail').hidden=false;$('scanned').textContent=''});
+}
+</script>
+</body>
+</html>
